@@ -1,0 +1,7 @@
+dbt-core<2
+dbt-duckdb
+duckdb
+pandas
+numpy
+scikit-learn
+matplotlib

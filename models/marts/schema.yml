@@ -1,0 +1,19 @@
+version: 2
+models:
+  - name: dim_customer
+    description: One row per customer with acquisition channel, plan and first-30-day usage.
+    columns:
+      - {name: customer_id, data_tests: [unique, not_null]}
+      - name: channel
+        data_tests:
+          - accepted_values: {values: [google_ads, meta_ads, linkedin_ads, organic, referral]}
+  - name: fct_mrr_monthly
+    description: Monthly recurring revenue and movements.
+    columns:
+      - {name: month, data_tests: [unique, not_null]}
+  - name: fct_channel_performance
+    description: CAC, LTV, LTV:CAC and payback by channel (80% gross margin assumed).
+    columns:
+      - {name: channel, data_tests: [unique, not_null]}
+  - name: fct_cohort_retention
+    description: Retention by signup cohort, months 0-12 (30-day months).

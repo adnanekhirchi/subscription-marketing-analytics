@@ -1,0 +1,11 @@
+name: subscription_analytics
+version: "1.0"
+profile: subscription_analytics
+model-paths: ["models"]
+test-paths: ["tests"]
+vars:
+  as_of_date: "2026-06-30"
+models:
+  subscription_analytics:
+    staging: {+materialized: view}
+    marts: {+materialized: table}
